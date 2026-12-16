@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éco-gestion TASSP – Module 3 – Créer de la valeur</title>
+<style>
+:root{--ink:#17324d;--soft:#4a6076;--teal:#0b6f6a;--teal-l:#dff1ef;--sun:#ffd24a;--line:#c9d6de;--bg:#eef4f5;--card:#fff;--ok:#1a6e38;--ok-l:#e3f4e8;--ko:#a32018;--ko-l:#fdeae7;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff;padding:22px 0 20px}header .in{padding:0 24px}.po{display:none}
+.in{max-width:1240px;margin:0 auto}
+header p{margin:0;color:#d5e2ea}
+h1{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.2;margin:4px 0 8px;text-wrap:balance}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 4px}
+h3{font-size:1.1rem;margin:24px 0 8px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px 24px;align-items:center}
+nav button{font:inherit;font-size:.95rem;white-space:nowrap;border:0;background:none;color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer}
+nav button:hover{background:var(--teal-l)}
+nav button[aria-current=step]{background:var(--teal);color:#fff;font-weight:600}
+nav button.done::after{content:" ✓";font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e09b00;outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:24px;padding:24px;align-items:start}
+.layout.full{grid-template-columns:minmax(0,1fr)}
+.layout.full aside{display:none}
+section.step{background:var(--card);border-radius:12px;padding:26px 28px}
+section.step[hidden]{display:none}
+aside{position:sticky;top:72px;background:var(--card);border-radius:12px;padding:18px 20px;font-size:.95rem;max-height:calc(100vh - 90px);overflow:auto}
+aside summary{font-weight:700;cursor:pointer;font-size:1.05rem}
+aside h3{margin:16px 0 6px;font-size:1rem}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{font-size:.9rem;color:var(--soft)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.time{color:var(--soft);margin:0 0 14px}
+.def{background:var(--teal-l);border-radius:10px;padding:12px 16px;margin:14px 0}
+.def p{margin:4px 0}
+.fict{background:#fff6d8;border-radius:8px;padding:8px 12px;font-size:.92rem}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-of-type{border-top:0}
+.q label,.q .lab{display:block;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select,textarea{font:inherit;color:inherit;border:1.5px solid #7f95a5;border-radius:8px;padding:8px 10px;background:#fff;max-width:100%}
+input.n{width:9.5em;text-align:right}
+textarea{width:100%;min-height:84px;resize:vertical}
+.seg{display:inline-flex;gap:6px}
+.seg button,.opt{font:inherit;border:1.5px solid #7f95a5;background:#fff;color:inherit;border-radius:8px;padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed=true],.opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.line{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.line .lab{margin:0;flex:1 1 240px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left}
+.fb{margin:8px 0 0;padding:7px 12px;border-radius:8px;font-size:.95rem}
+.fb:empty{display:none}
+.fb.ok{background:var(--ok-l);color:var(--ok)}
+.fb.ko{background:var(--ko-l);color:var(--ko)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:9px;background:var(--teal);color:#fff;padding:11px 20px;cursor:pointer}
+.btn:hover{background:#095a56}
+.btn.alt{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+details.plus{margin-top:20px;border:1.5px dashed #7f95a5;border-radius:10px;padding:10px 16px}
+details.plus summary{cursor:pointer;font-weight:600}
+.bar{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:8px 0;gap:2px}
+.bar span{display:block}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.95rem;margin:0;padding:0;list-style:none}
+.leg i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sq{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-1px}.sq.l{background:#e8b93a}
+.c1{background:#0b6f6a}.c2{background:#e09b00}.c3{background:#7a4fa3}.c4{background:#17324d}
+.reveal[hidden]{display:none}
+.trous{line-height:2.35}
+.trous select{padding:4px 6px}
+.trous .fb{display:block;line-height:1.5}
+.trous select.ok{border-color:var(--ok);background:var(--ok-l)}
+.trous select.ko{border-color:var(--ko);background:var(--ko-l)}
+.id{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 6px}
+.src{font-size:.92rem;color:var(--soft)}
+.src a{color:var(--teal);overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.timer{margin-left:auto;display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.timer button{background:var(--sun)}
+.prof h3{border-top:1px solid var(--line);padding-top:18px}
+.prof li{margin:4px 0}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);padding:14px}aside{position:static;order:-1;max-height:none}section.step{padding:20px 16px}nav .in{padding:8px 14px}}
+@media print{
+ @page{size:A4;margin:13mm}
+ body{background:#fff;font-size:10.5pt;line-height:1.4}
+ header{background:none;color:#000;padding:0 0 6px;border-bottom:2px solid #000}header p{color:#000}
+ nav,.acts,.fb:empty,.noprint{display:none!important}
+ .layout,.layout.full{display:block;padding:8px 0}
+ .layout.full aside{display:block;margin:8px 0}
+ section.step,section.step[hidden]{display:block;padding:8px 0;border-radius:0}
+ aside{position:static;max-height:none;overflow:visible;border:1px solid #000;border-radius:0;padding:8px 12px;font-size:10pt}
+ header .in{padding:0}.po{display:block}select.vide{color:transparent!important}.time{break-after:avoid;margin:0 0 6px}
+ h2{font-size:14pt;break-after:avoid}h3{break-after:avoid;margin:10px 0 4px}
+ .q,.def,tr{break-inside:avoid}.q{padding:6px 0}
+ .def,.fict{background:none;border:1px solid #777}
+ input[type=text],select{border:0;border-bottom:1px solid #000;border-radius:0;padding:2px 4px;appearance:none}
+ textarea{min-height:64px}
+ .seg button,.opt{padding:2px 8px;border-radius:3px}
+ .seg button[aria-pressed=true],.opt[aria-pressed=true]{background:#fff;color:#000;border:2.5px solid #000;font-weight:700}
+ .reveal[hidden]{display:none!important}
+ .bar span,.leg i,.sq{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .prof{break-after:page}
+ a{color:#000}
+}
+.stack{display:flex;gap:2px;margin:10px 0 6px}
+.stack div{padding:8px 4px;color:#fff;font-weight:700;text-align:center;font-size:.92rem;min-width:0;white-space:nowrap}
+.stack .l{background:#e8b93a;color:#17324d}.br{margin:4px 0 12px;padding:0;list-style:none}.br li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.br b{white-space:nowrap}
+@media print{.stack div{print-color-adjust:exact;-webkit-print-color-adjust:exact}.stack,.br{break-inside:avoid}.opts{display:flex;flex-wrap:wrap;gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<p>Économie-gestion · Terminale bac pro ASSP · Module 3 : De la création de valeur à sa répartition</p>
+<h1>Comment une entreprise crée-t-elle de la valeur ?</h1>
+<p>Mme Isabelle LEGER · Lycée professionnel Marie Marvingt, Tomblaine</p>
+</div></header>
+<nav aria-label="Étapes de la séance"><div class="in" id="nav"></div></nav>
+<div class="in layout" id="layout">
+<main>
+
+
+
+<section class="step" data-title="Situation" data-min="5">
+<h2>La situation</h2>
+<p class="time">5 minutes</p>
+<div class="id"><label>Nom et prénom <input type="text" autocomplete="off"></label></div>
+<p>Vous êtes en période de formation en milieu professionnel dans la SARL <strong>Les Trois Chemins</strong>, un service d'aide à domicile. Les aides à domicile y accompagnent des personnes âgées ou en situation de handicap : toilette, repas, entretien du logement.</p>
+<p>Chaque heure d'intervention est facturée <strong>25 €</strong>. Un client s'étonne : « 25 € de l'heure, votre patronne doit être riche ! » La gérante vous montre les chiffres du mois d'octobre et vous demande de l'aider à lui répondre.</p>
+<p class="fict">Entreprise et chiffres fictifs, construits pour l'exercice. Les 25 € correspondent au tarif plancher national 2026 des heures d'aide à domicile financées par l'APA ou la PCH.</p>
+<div class="def"><p><strong>À la fin de l'heure, vous saurez :</strong></p>
+<p>expliquer à quoi correspondent les charges, les coûts, la valeur ajoutée et le résultat, et dire qui reçoit la richesse créée. Aucun calcul : tous les montants sont donnés.</p></div>
+<div class="q" id="hyp"><p class="lab"><strong>Votre hypothèse.</strong> Sur 25 € facturés, combien reste-t-il à l'entreprise quand elle a tout payé ?</p>
+<div class="opts"><button class="opt" type="button">Environ 12 €</button><button class="opt" type="button">Environ 5 €</button><button class="opt" type="button">Moins de 2 €</button></div>
+<p class="fb" id="hypfb" aria-live="polite"></p></div>
+</section>
+
+<section class="step" data-title="1. Charges" data-min="9" hidden>
+<h2>Activité 1 : charges fixes ou variables ?</h2>
+<p class="time">9 minutes, en binôme</p>
+<div class="def"><p><strong>Charge variable :</strong> elle augmente ou diminue avec l'activité, ici le nombre d'heures d'intervention.</p>
+<p><strong>Charge fixe :</strong> elle reste la même, que l'entreprise réalise peu ou beaucoup d'heures.</p></div>
+<p>Classez chaque charge du document 2.</p>
+<div id="charges"></div>
+<div class="q mc" data-s="p" data-hint="Plus d'interventions, c'est plus de trajets." data-sol="Elle augmente : c'est une charge variable."><p class="lab">Le service réalise plus d'heures le mois suivant. Que devient la facture de <strong>carburant</strong> ?</p><div class="opts"><button class="opt" type="button" data-v="p" aria-pressed="false">Elle augmente</button><button class="opt" type="button" data-v="m" aria-pressed="false">Elle diminue</button><button class="opt" type="button" data-v="z" aria-pressed="false">Elle ne change pas</button></div></div>
+<div class="q mc" data-s="z" data-hint="Le propriétaire demande-t-il plus cher quand il y a plus d'interventions ?" data-sol="Il ne change pas : c'est une charge fixe."><p class="lab">Et le <strong>loyer</strong> du local ?</p><div class="opts"><button class="opt" type="button" data-v="p" aria-pressed="false">Il augmente</button><button class="opt" type="button" data-v="m" aria-pressed="false">Il diminue</button><button class="opt" type="button" data-v="z" aria-pressed="false">Il ne change pas</button></div></div>
+<div class="acts"><button class="btn" data-check>Vérifier</button><span class="score" aria-live="polite"></span></div>
+</section>
+
+<section class="step" data-title="2. Coûts" data-min="10" hidden>
+<h2>Activité 2 : que paie-t-on avec 25 € ?</h2>
+<p class="time">10 minutes, en binôme</p>
+<p>Voici ce que devient le prix d'une heure d'intervention.</p>
+<div class="stack" role="img" aria-label="Sur 25 euros : 19 euros pour réaliser l'intervention, 4,60 euros d'autres charges, 1,40 euro de bénéfice"><div class="c1" style="flex:19">19 €</div><div class="c4" style="flex:4.6">4,60 €</div><div class="l" style="flex:1.4"></div></div>
+<ul class="br">
+<li><span><i class="sq c1"></i>Réaliser l'intervention : produits d'hygiène, carburant, salaire de l'aide à domicile</span><b>19 €</b></li>
+<li><span><i class="sq c4"></i>Faire fonctionner l'entreprise : loyer, assurances, téléphone, salaire de la responsable, impôts, intérêts</span><b>4,60 €</b></li>
+<li><span><strong>Tout ce que coûte l'heure</strong></span><b>23,60 €</b></li>
+<li><span><i class="sq l"></i>Ce qui reste à l'entreprise</span><b>1,40 €</b></li></ul>
+<div class="def"><p><strong>Retour sur votre hypothèse :</strong> sur 25 € facturés, il reste 1,40 € à l'entreprise.</p></div>
+<h3>À quoi correspond chaque terme ?</h3>
+<p class="po">À choisir parmi : ce que paie le client ; tout ce que coûte le service, toutes charges comprises ; ce que coûtent les produits achetés, livraison comprise ; ce que coûte la réalisation de l'intervention.</p>
+<div class="q" data-s="a" data-hint="Il concerne seulement ce que l'on achète à un fournisseur." data-sol="C'est ce que coûtent les produits achetés, livraison comprise."><label for="k1"><strong>Coût d'achat</strong> des gants et des masques</label><select id="k1" class="sens"></select></div>
+<div class="q" data-s="p" data-hint="Regardez la première ligne du schéma." data-sol="C'est ce que coûte la réalisation de l'intervention."><label for="k2"><strong>Coût de production</strong> : 19 €</label><select id="k2" class="sens"></select></div>
+<div class="q" data-s="r" data-hint="Il comprend toutes les charges, même le loyer." data-sol="C'est tout ce que coûte le service, toutes charges comprises."><label for="k3"><strong>Coût de revient</strong> : 23,60 €</label><select id="k3" class="sens"></select></div>
+<div class="q" data-s="v" data-hint="C'est le montant de la facture." data-sol="C'est ce que paie le client."><label for="k4"><strong>Prix de vente</strong> : 25 €</label><select id="k4" class="sens"></select></div>
+<h3>Comme au bac</h3>
+<div class="q mc" data-s="b" data-hint="Pour gagner de l'argent, il faut vendre plus cher que ce que le service coûte au total." data-sol="Le prix de vente doit dépasser le coût de revient."><p class="lab">À quelle condition l'entreprise fait-elle un <strong>bénéfice</strong> ?</p><div class="opts"><button class="opt" type="button" data-v="a" aria-pressed="false">Le prix de vente est égal au coût d'achat</button><button class="opt" type="button" data-v="b" aria-pressed="false">Le prix de vente est supérieur au coût de revient</button><button class="opt" type="button" data-v="c" aria-pressed="false">Le prix de vente est inférieur au coût de revient</button></div></div>
+<div class="q mc" data-s="m" data-hint="Le coût de revient augmente. Que reste-t-il sur les 25 € ?" data-sol="Il diminue : le coût de revient augmente alors que le prix de vente ne change pas."><p class="lab">Le carburant devient plus cher, mais le prix reste à 25 €. Que devient le <strong>bénéfice</strong> ?</p><div class="opts"><button class="opt" type="button" data-v="p" aria-pressed="false">Il augmente</button><button class="opt" type="button" data-v="m" aria-pressed="false">Il diminue</button><button class="opt" type="button" data-v="z" aria-pressed="false">Il ne change pas</button></div></div>
+<div class="acts"><button class="btn" data-check>Vérifier</button><span class="score" aria-live="polite"></span></div>
+<details class="plus"><summary>Pour aller plus loin</summary>
+<p>Quand le service réalise plus d'heures avec le même local et la même responsable, chaque heure lui revient moins cher. Expliquez pourquoi, avec l'expression « charges fixes ».</p>
+<textarea aria-label="Votre réponse"></textarea></details>
+</section>
+
+<section class="step" data-title="3. Valeur ajoutée" data-min="10" hidden>
+<h2>Activité 3 : quelle richesse l'entreprise crée-t-elle ?</h2>
+<p class="time">10 minutes, travail individuel</p>
+<p>En octobre, les clients ont payé 40 000 € : c'est le <strong>chiffre d'affaires</strong>, le total des ventes. Il se partage en deux.</p>
+<div class="stack" role="img" aria-label="Chiffre d'affaires de 40 000 euros : 8 000 euros de consommations intermédiaires et 32 000 euros de valeur ajoutée"><div class="l" style="flex:8">8 000 €</div><div class="c1" style="flex:32">32 000 €</div></div>
+<ul class="br"><li><span><i class="sq l"></i><strong>Consommations intermédiaires</strong> : biens et services achetés à d'autres entreprises et utilisés pour travailler</span><b>8 000 €</b></li>
+<li><span><i class="sq c1"></i><strong>Valeur ajoutée</strong> : ce que l'entreprise apporte en plus</span><b>32 000 €</b></li></ul>
+<div class="q" id="ci"><p class="lab">a. Dans le document 2, retrouvez les <strong>cinq</strong> consommations intermédiaires.</p><div class="row" id="cilist"></div><p class="fb" aria-live="polite"></p></div>
+<div class="q mc" data-s="b" data-hint="Ce n'est ni le total des ventes, ni ce qui reste à la fin." data-sol="C'est la richesse créée par l'entreprise."><p class="lab">b. À quoi correspond la <strong>valeur ajoutée</strong> ?</p><div class="opts"><button class="opt" type="button" data-v="a" aria-pressed="false">À tout l'argent payé par les clients</button><button class="opt" type="button" data-v="b" aria-pressed="false">À la richesse créée par l'entreprise grâce à son travail</button><button class="opt" type="button" data-v="c" aria-pressed="false">À l'argent que garde la gérante</button></div></div>
+<div class="q mc" data-s="c" data-hint="Regardez la partie jaune du schéma." data-sol="On enlève les consommations intermédiaires : cette richesse a été créée par d'autres entreprises."><p class="lab">c. Pourquoi est-elle plus petite que le chiffre d'affaires ?</p><div class="opts"><button class="opt" type="button" data-v="a" aria-pressed="false">Parce qu'on a enlevé les salaires</button><button class="opt" type="button" data-v="b" aria-pressed="false">Parce qu'on a enlevé les impôts</button><button class="opt" type="button" data-v="c" aria-pressed="false">Parce qu'on a enlevé ce qui a été acheté à d'autres entreprises</button></div></div>
+<h3>Comme au bac</h3>
+<div class="q mc" data-s="m" data-hint="Si la partie jaune grandit et que le total reste à 40 000 €, que devient la partie verte ?" data-sol="Elle diminue : les consommations intermédiaires prennent une plus grande part du chiffre d'affaires."><p class="lab">d. Les gants et le carburant deviennent plus chers. Les ventes ne changent pas. Que devient la <strong>valeur ajoutée</strong> ?</p><div class="opts"><button class="opt" type="button" data-v="p" aria-pressed="false">Elle augmente</button><button class="opt" type="button" data-v="m" aria-pressed="false">Elle diminue</button><button class="opt" type="button" data-v="z" aria-pressed="false">Elle ne change pas</button></div></div>
+<div class="acts"><button class="btn" data-check>Vérifier</button><span class="score" aria-live="polite"></span></div>
+</section>
+
+<section class="step" data-title="4. Partage et résultat" data-min="12" hidden>
+<h2>Activité 4 : qui reçoit cette richesse ?</h2>
+<p class="time">12 minutes</p>
+<p>La valeur ajoutée d'octobre est partagée entre plusieurs acteurs.</p>
+<div class="bar" role="img" aria-label="Salariés 90 %, État et collectivités 2 %, banque 1 %, entreprise et associés 7 %"><span class="c1" style="flex:90"></span><span class="c2" style="flex:2"></span><span class="c3" style="flex:1"></span><span class="c4" style="flex:7"></span></div>
+<ul class="leg"><li><i class="c1"></i>Salariés 90 %</li><li><i class="c2"></i>État et collectivités 2 %</li><li><i class="c3"></i>Banque 1 %</li><li><i class="c4"></i>Entreprise et associés 7 %</li></ul>
+<h3>Qui reçoit quoi ?</h3>
+<p class="po">À choisir parmi : les clients, les salariés, l'État et les collectivités, la banque, les associés, l'entreprise elle-même.</p>
+<div class="q" data-s="s" data-hint="Qui travaille dans l'entreprise ?" data-sol="Ils vont aux salariés."><label for="d1">Les salaires et une prime</label><select id="d1" class="who"></select></div>
+<div class="q" data-s="t" data-hint="Ils financent les services publics." data-sol="Ils vont à l'État et aux collectivités."><label for="d2">Les impôts et taxes</label><select id="d2" class="who"></select></div>
+<div class="q" data-s="b" data-hint="Qui a prêté l'argent ?" data-sol="Ils vont à la banque."><label for="d3">Les intérêts de l'emprunt</label><select id="d3" class="who"></select></div>
+<div class="q" data-s="a" data-hint="Ils récompensent ceux qui ont apporté l'argent de départ." data-sol="Ils vont aux associés, qui ont apporté des capitaux."><label for="d4">Les dividendes</label><select id="d4" class="who"></select></div>
+<div class="q" data-s="e" data-hint="L'argent ne sort pas : il sert à se développer." data-sol="Il reste dans l'entreprise elle-même."><label for="d5">Le bénéfice gardé pour acheter une voiture de service</label><select id="d5" class="who"></select></div>
+<h3>Le résultat</h3>
+<div class="q mc" data-s="c" data-hint="Comparez avec le chiffre d'affaires du document 1." data-sol="C'est ce qui reste une fois toutes les charges payées."><p class="lab">À quoi correspond le <strong>résultat</strong> de 2 240 € ?</p><div class="opts"><button class="opt" type="button" data-v="a" aria-pressed="false">Au total des ventes du mois</button><button class="opt" type="button" data-v="b" aria-pressed="false">Au salaire de la gérante</button><button class="opt" type="button" data-v="c" aria-pressed="false">À ce qui reste quand toutes les charges sont payées</button></div></div>
+<div class="q mc" data-s="a" data-hint="L'entreprise a gagné plus qu'elle n'a dépensé." data-sol="Un bénéfice. S'il était négatif, ce serait une perte."><p class="lab">Le résultat est positif. Comment l'appelle-t-on ?</p><div class="opts"><button class="opt" type="button" data-v="a" aria-pressed="false">Un bénéfice</button><button class="opt" type="button" data-v="b" aria-pressed="false">Une perte</button><button class="opt" type="button" data-v="c" aria-pressed="false">Un chiffre d'affaires</button></div></div>
+<div class="acts"><button class="btn" data-check>Vérifier</button><span class="score" aria-live="polite"></span></div>
+<h3>Comme au bac : je rédige</h3>
+<div class="q"><label for="arg"><strong>Répondez au client</strong> qui pense que la patronne est riche. Écrivez trois phrases avec « chiffre d'affaires », « charges » et « résultat ».</label><textarea id="arg"></textarea></div>
+<div class="q"><label for="arg2"><strong>Conseillez la gérante :</strong> avec le bénéfice, faut-il verser une prime aux salariés, acheter une voiture ou verser des dividendes ? Donnez votre choix, puis justifiez-le : « Je conseille… parce que… Par exemple… »</label><textarea id="arg2"></textarea></div>
+<details class="plus"><summary>Pour aller plus loin</summary>
+<p>En France, en 2021, les entreprises des secteurs principalement marchands (hors agriculture et finance) ont partagé leur valeur ajoutée ainsi :</p>
+<table><tr><td>Rémunération des salariés</td><td class="num">49 %</td></tr><tr><td>Cotisations sociales</td><td class="num">19 %</td></tr><tr><td>Impôts sur la production, moins les subventions</td><td class="num">4 %</td></tr><tr><td>Rémunération du capital (excédent brut d'exploitation)</td><td class="num">29 %</td></tr></table>
+<p class="src">Source : Insee, Ésane 2021, « Les entreprises en France », édition 2023. Total de 101 % à cause des arrondis.</p>
+<p>Comparez avec Les Trois Chemins. Pourquoi la part des salariés est-elle plus élevée dans l'aide à domicile ?</p>
+<textarea aria-label="Votre réponse"></textarea></details>
+</section>
+
+<section class="step" data-title="Bilan" data-min="9" data-full="1" hidden>
+<h2>Bilan : je retiens, je vérifie</h2>
+<p class="time">9 minutes</p>
+<h3>Synthèse à compléter</h3>
+<p class="po" id="mots"></p><div class="trous" id="trous"></div>
+<div class="acts"><button class="btn" id="chkT">Vérifier la synthèse</button><span class="score" id="scT" aria-live="polite"></span></div>
+<h3>Quiz de sortie</h3>
+<div id="quiz"></div>
+<div class="acts"><button class="btn" id="chkQ">Voir mon score</button><span class="score" id="scQ" aria-live="polite"></span></div>
+<div class="acts"><button class="btn alt" onclick="print()">Imprimer ou enregistrer en PDF</button><span class="src">Vos réponses disparaissent si vous fermez la page.</span></div>
+<h3>Sources</h3>
+<ul class="src">
+<li>Ministère de l'Éducation nationale, <em>Programme d'économie-gestion des classes préparant au baccalauréat professionnel</em>, arrêté du 3 avril 2019, BO spécial n° 5 du 11 avril 2019. <a href="https://www.education.gouv.fr/bo/19/Special5/MENE1908618A.htm">Arrêté</a>, <a href="https://eduscol.education.fr/document/25666/download">texte du programme</a></li>
+
+<li>Ministère des Solidarités, <em>Ce qui change au 1er janvier 2026</em>, 31 décembre 2025 (tarif plancher de 25 €). <a href="https://solidarites.gouv.fr/ce-qui-change-au-1er-janvier-2026-dans-le-champ-des-solidarites">solidarites.gouv.fr</a></li>
+<li>Insee, <em>Valeur ajoutée des entreprises</em>, Les entreprises en France, édition 2023, 6 décembre 2023. <a href="https://www.insee.fr/fr/statistiques/7678542">insee.fr</a></li>
+<li>Vie-publique.fr, <em>Qu'est-ce que la valeur ajoutée ?</em> <a href="https://www.vie-publique.fr/fiches/270050-quest-ce-que-la-valeur-ajoutee">vie-publique.fr</a></li>
+</ul>
+</section>
+</main>
+
+<aside><details open id="docs"><summary>Les documents de l'entreprise</summary>
+<h3>Document 1 : activité d'octobre</h3>
+<table><tr><td>Prix d'une heure d'intervention</td><td class="num">25 €</td></tr><tr><td>Chiffre d'affaires</td><td class="num">40 000 €</td></tr><tr><td>Total des charges</td><td class="num">37 760 €</td></tr><tr><td>Résultat</td><td class="num">2 240 €</td></tr></table>
+<h3>Document 2 : charges d'octobre</h3>
+<table>
+<tr><td>Produits d'hygiène (gants, masques)<br><small>livraison comprise</small></td><td class="num">1 600 €</td></tr>
+<tr><td>Carburant des voitures de service</td><td class="num">3 200 €</td></tr>
+<tr><td>Salaires et cotisations des aides à domicile<br><small>payés selon les heures réalisées</small></td><td class="num">25 600 €</td></tr>
+<tr><td>Loyer du local</td><td class="num">1 800 €</td></tr>
+<tr><td>Assurances</td><td class="num">600 €</td></tr>
+<tr><td>Téléphone et logiciel de planning<br><small>abonnements</small></td><td class="num">800 €</td></tr>
+<tr><td>Salaire et cotisations de la responsable<br><small>salaire mensuel</small></td><td class="num">3 200 €</td></tr>
+<tr><td>Impôts et taxes<br><small>même montant chaque mois</small></td><td class="num">640 €</td></tr>
+<tr><td>Intérêts de l'emprunt</td><td class="num">320 €</td></tr>
+</table><p class="src">Montants hors taxes. Cas fictif.</p></details></aside>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// Navigation
+const steps=$$('section.step'),nav=$('#nav');let cur=0;
+steps.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.dataset.title;b.onclick=()=>go(i);nav.append(b);
+ const f=document.createElement('div');f.className='acts';
+ if(i<steps.length-1){const n=document.createElement('button');n.className='btn alt';n.type='button';n.textContent='Étape suivante : '+steps[i+1].dataset.title;n.onclick=()=>go(i+1);f.append(n);s.append(f)}});
+const tabs=$$('button',nav);
+function go(i){cur=i;steps.forEach((s,k)=>s.hidden=k!==i);tabs.forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ $('#layout').classList.toggle('full',!!steps[i].dataset.full);tabs[i].scrollIntoView({block:'nearest',inline:'nearest'});scrollTo(0,0);if(window.setT)setT()}
+
+// Activité 1
+const CH=[['Produits d\'hygiène','v','Plus il y a d\'interventions, plus on utilise de gants et de masques.'],['Carburant des voitures de service','v','Plus il y a d\'interventions, plus il y a de trajets.'],['Salaires des aides à domicile','v','Le document 2 précise comment ils sont payés : selon les heures réalisées.'],['Loyer du local','f','Le loyer est le même avec 1 000 ou 2 000 heures.'],['Assurances','f','Le montant ne dépend pas du nombre d\'heures.'],['Téléphone et logiciel de planning','f','C\'est un abonnement.'],['Salaire de la responsable','f','C\'est un salaire mensuel, versé quelle que soit l\'activité.'],['Impôts et taxes','f','Le document 2 indique le même montant chaque mois.'],['Intérêts de l\'emprunt','f','Ils dépendent de l\'emprunt, pas du nombre d\'heures.']];
+CH.forEach(c=>{const d=document.createElement('div');d.className='q';d.dataset.s=c[1];d.dataset.hint=c[2];d.dataset.sol=(c[1]==='v'?'Charge variable. ':'Charge fixe. ')+c[2];
+ d.innerHTML='<div class="line"><p class="lab">'+c[0]+'</p><div class="seg" role="group" aria-label="'+c[0]+'"><button type="button" data-v="f" aria-pressed="false">Fixe</button><button type="button" data-v="v" aria-pressed="false">Variable</button></div></div>';
+ $$('.seg button',d).forEach(b=>b.onclick=()=>{$$('.seg button',d).forEach(x=>x.setAttribute('aria-pressed',x===b));d.dataset.val=b.dataset.v;clr(d)});$('#charges').append(d)});
+// Destinataires du partage
+const fillS=(c,o)=>$$(c).forEach(s=>s.innerHTML='<option value="">Choisir</option>'+o.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join(''));
+fillS('.who',[['c','Les clients'],['s','Les salariés'],['t','L\'État et les collectivités'],['b','La banque'],['a','Les associés'],['e','L\'entreprise elle-même']]);
+fillS('.sens',[['v','Ce que paie le client'],['r','Tout ce que coûte le service, toutes charges comprises'],['a','Ce que coûtent les produits achetés, livraison comprise'],['p','Ce que coûte la réalisation de l\'intervention']]);
+$$('.mc').forEach(q=>$$('.opt',q).forEach(b=>b.onclick=()=>{$$('.opt',q).forEach(x=>x.setAttribute('aria-pressed',x===b));q.dataset.val=b.dataset.v;clr(q)}));
+// Consommations intermédiaires
+const good=[0,1,3,4,5];CH.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=c[0];b.setAttribute('aria-pressed','false');b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');clr($('#ci'))};$('#cilist').append(b)});
+// Vérification
+function clr(q){const f=$('.fb',q);if(f){f.textContent='';f.className='fb'}}
+function fb(q,ok,t){let f=$('.fb',q);if(!f){f=document.createElement('p');f.setAttribute('aria-live','polite');q.append(f)}f.className='fb '+(ok?'ok':'ko');f.textContent=t}
+$$('.q[data-s]').forEach(q=>{const i=$('input,select',q);if(i)i.addEventListener('input',()=>clr(q))});
+function judge(q,empty,ok){if(empty){fb(q,false,'Pas encore de réponse.');return 0}
+ if(ok){fb(q,true,'Exact. '+(q.dataset.sol||''));return 1}
+ const t=q.dataset.tries=(+q.dataset.tries||0)+1;fb(q,false,t>=3?'Solution : '+q.dataset.sol:'À revoir. '+q.dataset.hint);return 0}
+$('#ci').dataset.hint='Cherchez ce que l\'entreprise achète à d\'autres entreprises. Les salaires, les impôts et les intérêts n\'en font pas partie.';
+$('#ci').dataset.sol='Produits d\'hygiène, carburant, loyer, assurances, téléphone et logiciel.';
+$$('[data-check]').forEach(b=>b.onclick=()=>{const s=b.closest('section');let n=0,ok=0;
+ if($('#ci',s)){const p=$$('#cilist .opt').map((x,i)=>x.getAttribute('aria-pressed')==='true'?i:-1).filter(i=>i>=0);n++;ok+=judge($('#ci'),!p.length,p.join()===good.join())}
+ $$('.q[data-s]',s).forEach(q=>{n++;const v=$('select',q)?$('select',q).value:(q.dataset.val||'');ok+=judge(q,!v,v===q.dataset.s)});
+ $('.score',s).textContent=ok+' sur '+n;const i=steps.indexOf(s);tabs[i].classList.toggle('done',ok===n);
+});
+// Hypothèse
+$$('#hyp .opt').forEach(b=>b.onclick=()=>{$$('#hyp .opt').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=$('#hypfb');f.className='fb ok';f.textContent='Hypothèse notée. Vous la vérifierez à l\'activité 2.'});
+// Synthèse
+const W=['bénéfice','charges','chiffre d\'affaires','coût de revient','consommations intermédiaires','fixes','perte','résultat','salariés','valeur ajoutée','variables'];
+const T=['Les charges qui changent avec l\'activité sont les charges ','variables',' ; celles qui ne changent pas sont les charges ','fixes','. Tout ce que coûte un service, toutes charges comprises, s\'appelle le ','coût de revient','.|Pour mesurer la richesse créée par l\'entreprise, on utilise la ','valeur ajoutée','. Elle ne compte pas les biens et services achetés à d\'autres entreprises, appelés ','consommations intermédiaires','.|Cette richesse est partagée entre les ','salariés',', l\'État, les apporteurs de capitaux et l\'entreprise elle-même.|Il ne faut pas confondre le ','chiffre d\'affaires',' (le total des ventes) et le ','résultat',' (ce qui reste après avoir payé les charges). Si le résultat est positif, c\'est un ','bénéfice',' ; s\'il est négatif, c\'est une ','perte','.'];
+$('#trous').innerHTML='<p>'+T.map((t,i)=>i%2?'<select data-a="'+t+'" aria-label="Mot manquant"><option value="">…………………………</option>'+W.map(w=>'<option>'+w+'</option>').join('')+'</select>':t.replace('|','</p><p>')).join('')+'</p>';
+$('#mots').textContent='Mots à placer : '+W.join(', ')+'.';
+$('#chkT').onclick=()=>{let ok=0;const L=$$('#trous select');L.forEach(s=>{const g=s.value===s.dataset.a;ok+=g;s.className=g?'ok':'ko'});$('#scT').textContent=ok+' sur '+L.length+(ok<L.length?'. Corrigez les cases en rouge.':'. Recopiez cette synthèse dans votre cours.')};
+$$('#trous select').forEach(s=>s.onchange=()=>s.className='');
+// Quiz
+const Q=[['Le loyer d\'un cabinet infirmier est une charge…',['variable','fixe','intermédiaire'],1,'Il ne dépend pas du nombre de patients.'],
+['La valeur ajoutée d\'une crèche privée correspond à…',['la richesse qu\'elle crée','tout ce que paient les parents','ce qui reste à la directrice'],0,'Ce que paient les parents est le chiffre d\'affaires.'],
+['Les charges d\'un service de portage de repas dépassent son chiffre d\'affaires. Son résultat est…',['un bénéfice','une valeur ajoutée','une perte'],2,'Il dépense plus qu\'il ne gagne.'],
+['Les dividendes rémunèrent…',['les fournisseurs','les associés','les clients'],1,'Les associés ont apporté des capitaux.'],
+['Un repas est vendu moins cher que son coût de revient. L\'entreprise…',['gagne de l\'argent sur ce repas','ne gagne ni ne perd','perd de l\'argent sur ce repas'],2,'Le prix de vente doit dépasser le coût de revient.']];
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<p class="lab">'+(i+1)+'. '+q[0]+'</p><div class="row"></div>';q[1].forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('.opt',d).forEach(x=>x.setAttribute('aria-pressed',x===b));d.dataset.val=k;clr(d)};$('.row',d).append(b)});$('#quiz').append(d)});
+$('#chkQ').onclick=()=>{let ok=0;$$('#quiz .q').forEach((d,i)=>{const v=d.dataset.val;if(v===undefined){fb(d,false,'Pas encore de réponse.');return}const g=+v===Q[i][2];ok+=g;fb(d,g,(g?'Exact. ':'Réponse attendue : '+Q[i][1][Q[i][2]]+'. ')+Q[i][3])});$('#scQ').textContent=ok+' sur '+Q.length;tabs[steps.length-1].classList.toggle('done',ok===Q.length)};
+if(innerWidth<=1000)$('#docs').open=false;
+const aside=$('aside'),sit=steps.find(s=>s.dataset.title==='Situation');
+addEventListener('beforeprint',()=>{sit.after(aside);$$('select').forEach(s=>s.classList.toggle('vide',!s.value));$$('details').forEach(d=>{d.dataset.o=d.open?1:'';d.open=true})});
+addEventListener('afterprint',()=>{$('#layout').append(aside);$$('details').forEach(d=>d.open=!!d.dataset.o)});
+go(steps.indexOf(sit));
+</script>
+</body></html>
